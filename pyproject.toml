@@ -16,7 +16,7 @@ keywords = ["CKAN"]
 
 dependencies = [
     "ckanext-csrf-filter>=2.0.3",
-    "ckanext-qgov>=7.4.6",
+    "ckanext-qgov>=7.4.7",
     "ckanext-resource-type-validation>=1.0.16",
     "ckanext-ssm-config>=0.1.2",
 ]
