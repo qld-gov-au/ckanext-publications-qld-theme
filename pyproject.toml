@@ -39,7 +39,7 @@ dev = [
     "ckanapi>=4.7",
     "ckantoolkit>=0.0.4",
     "factory-boy",
-    "flake8==7.3.*",
+    "flake8>=7.3,<7.5",
     "mock",
     "pytest-ckan",
     "requests>=2.32.0",
