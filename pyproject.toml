@@ -43,7 +43,7 @@ dev = [
     "mock",
     "pytest-ckan",
     "requests>=2.32.0",
-    "selenium<4.10",
+    "selenium<4.56",
     "six>=1.13.0",
     "urllib3>=2.2.2",
     "zipp>=3.19.1"
