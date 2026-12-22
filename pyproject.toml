@@ -21,7 +21,6 @@ dependencies = [
 authors = [
     {name = "Carl Antuar", email = "carl.antuar@qld.gov.au"},
     {name = "William Dutton (duttonw)", email = "william.dutton@qld.gov.au"},
-#    {name = "", email = ""},
 ]
 maintainers = [
     {name = "Carl Antuar", email = "carl.antuar@smartservice.qld.gov.au"},
@@ -44,6 +43,10 @@ dev = [
     "behaving==3.3.*",
     "certifi>=2024.7.4",
     "ckanapi>=4.7",
+    "ckanext-csrf-filter>=2.0.3",
+    "ckanext-qgov>=7.4.7",
+    "ckanext-resource-type-validation>=1.0.16",
+    "ckanext-ssm-config>=0.1.2",
     "ckantoolkit>=0.0.4",
     "factory-boy",
     "Faker",
@@ -69,7 +72,9 @@ include-package-data = true
 [tool.setuptools.packages.find]
 exclude = ["contrib*", "docs*", "tests*"]
 
-# The following sections are included to match your example template
+[tool.setuptools.package-data]
+ "ckanext.publications_qld_theme" = ["assets/*", "public/*", "public/assets/*", "templates/*"]
+
 [tool.pytest.ini_options]
 addopts = "--ckan-ini test.ini"
 filterwarnings = [
@@ -77,6 +82,37 @@ filterwarnings = [
                "ignore::sqlalchemy.exc.SAWarning",
                "ignore::DeprecationWarning",
 ]
+
+[tool.babel]
+# Babel message extraction configuration
+# Equivalent to the previous setup.py message_extractors.
+message-extractors = [
+    "ckanext/**/*.py:python",
+    "ckanext/**/*.js:javascript",
+    "ckanext/**/templates/**/*.html:ckan",
+]
+
+[tool.babel.extract_messages]
+keywords = ["translate", "isPlural"]
+add_comments = ["TRANSLATORS:"]
+output_file = "ckanext/publications_qld_theme/i18n/ckanext-publications-qld-theme.pot"
+width = 80
+
+[tool.babel.init_catalog]
+domain = "ckanext-publications-qld-theme"
+input_file = "ckanext/publications_qld_theme/i18n/ckanext-publications-qld-theme.pot"
+output_dir = "ckanext/publications_qld_theme/i18n"
+
+[tool.babel.update_catalog]
+domain = "ckanext-publications-qld-theme"
+input_file = "ckanext/publications_qld_theme/i18n/ckanext-publications-qld-theme.pot"
+output_dir = "ckanext/publications_qld_theme/i18n"
+previous = true
+
+[tool.babel.compile_catalog]
+domain = "ckanext-publications-qld-theme"
+directory = "ckanext/publications_qld_theme/i18n"
+statistics = true
 
 [tool.pyright]
 pythonVersion = "3.10"
